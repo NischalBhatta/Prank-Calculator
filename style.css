@@ -1,122 +1,162 @@
-:root{
-    --primaryColor:green;
-    --secondaryColor:lightgreen;
-    --terColor: yellow;
+:root {
+  --primaryColor: green;
+  --secondaryColor: lightgreen;
+  --terColor: yellow;
 }
-.arbutus-regular{
-    font-family: "Arbutus","serif";
-    font-weight:400;
-    font-style: normal;
+.arbutus-regular {
+  font-family: "Arbutus", "serif";
+  font-weight: 400;
+  font-style: normal;
 }
-.body{
-    margin: 0;
-    font-size: 1.2rem;
+.body {
+  margin: 0;
+  font-size: 1.2rem;
+}
+* {
+  box-sizing: border-box;
+}
 
-}
-*{
-    box-sizing: border-box;
-}
-
-.flex-center{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .wrapper {
-    background: linear-gradient(var(--terColor), var(--secondaryColor), var(--primaryColor));
-    min-height: 100vh;
+  background: linear-gradient(
+    var(--terColor),
+    var(--secondaryColor),
+    var(--primaryColor)
+  );
+  min-height: 100vh;
 }
 
-.calculator{
-    background: rgb(185, 183, 183);
-    width: 400px;
-    padding: 2rem 1.5rem;
-    border-radius: 10px;
+.calculator {
+  background: rgb(185, 183, 183);
+  width: 400px;
+  padding: 2rem 1.5rem;
+  border-radius: 10px;
 
-    display: grid;
-    gap: 1rem;
-    grid-template-areas: 
+  display: grid;
+  gap: 1rem;
+  grid-template-areas:
     "display display display display"
     "ac c per divide"
     "btn7 btn8 btn9 x"
     "btn6 btn5 btn4 minus"
     "btn3 btn2 btn1 sum"
     "btn0 dot equals equals";
+
+  transform: perspective(70rem) rotateX(30deg);
+  animation: moving 2s;
 }
 
-.display{
-    background-color: var(--secondaryColor);
-    font-weight: bold;
-    text-align: end;
-    padding: 1rem;
-    box-shadow: 0 10px 5px rgb(153, 150, 150);
-    grid-area: display;
-    
+.display {
+  background-color: var(--secondaryColor);
+  font-weight: bold;
+  text-align: end;
+  padding: 1rem;
+  box-shadow: 0 10px 5px rgb(153, 150, 150);
+  grid-area: display;
 }
 
-.calculator .btn{
-    background: var(--terColor);
-    height: 50px;
-    
-    display: flex;
-    align-items: center;
-    justify-content: center;
-   
+.calculator .btn {
+  background: var(--terColor);
+  height: 50px;
+  box-shadow: 0 10px 5px rgb(153, 150, 150);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn:hover {
+  background: var(--secondaryColor);
+  transition: 0.3s;
 }
 
-.btn-ac{
-    grid-area: ac;
+.btn-ac {
+  grid-area: ac;
 }
-.btn-c{
-    grid-area: c;
+.btn-c {
+  grid-area: c;
 }
-.btn-per{
-    grid-area: per;
+.btn-per {
+  grid-area: per;
 }
-.btn-divide{
-    grid-area: divide;
+.btn-divide {
+  grid-area: divide;
 }
-.btn-7{
-    grid-area: btn7;
+.btn-7 {
+  grid-area: btn7;
 }
-.btn-8{
-    grid-area: btn8;
+.btn-8 {
+  grid-area: btn8;
 }
-.btn-9{
-    grid-area: btn9;
+.btn-9 {
+  grid-area: btn9;
 }
-.btn-x{
-    grid-area: x;
+.btn-x {
+  grid-area: x;
 }
-.btn-4{
-    grid-area: btn4;
+.btn-4 {
+  grid-area: btn4;
 }
-.btn-5{
-    grid-area: btn5;
+.btn-5 {
+  grid-area: btn5;
 }
-.btn-6{
-    grid-area: btn6;
+.btn-6 {
+  grid-area: btn6;
 }
-.btn-minus{
-    grid-area: minus}
-.btn-1{
-    grid-area: btn1;
+.btn-minus {
+  grid-area: minus;
 }
-.btn-2{
-    grid-area: btn2;
+.btn-1 {
+  grid-area: btn1;
 }
-.btn-3{
-    grid-area: btn3;
+.btn-2 {
+  grid-area: btn2;
 }
-.btn-sum{
-    grid-area: sum;
+.btn-3 {
+  grid-area: btn3;
 }
-.btn-0{
-    grid-area: btn0;
+.btn-sum {
+  grid-area: sum;
 }
-.btn-dot{
-    grid-area: dot;
+.btn-0 {
+  grid-area: btn0;
 }
-.btn-equals{
-    grid-area: equals;
+.btn-dot {
+  grid-area: dot;
+}
+.btn-equals {
+  grid-area: equals;
+}
+
+.prank {
+  background: red;
+  color: white;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(10px);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+  80% {
+    transform: translateX(10px);
+  }
+  100% {
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes moving {
+  0% {
+    transform: perspective(10rem) rotateX(30deg);
+  }
+  100% {
+    transform: perspective(70rem) rotateX(30deg);
+  }
 }
